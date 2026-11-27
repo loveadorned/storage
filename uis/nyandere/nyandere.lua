@@ -74,7 +74,7 @@
 
     local themes = {
         preset = {
-            accent = rgb(155, 150, 219),
+            accent = rgb(138, 154, 91),
         }, 
 
         utility = {
