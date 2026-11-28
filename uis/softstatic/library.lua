@@ -1386,7 +1386,7 @@ function M:CreateWindow(opts)
                or i.UserInputType == Enum.UserInputType.Touch then
                 Win._dragging = true
                 drag_start = UserInputService:GetMouseLocation()
-                win_start = window.Position
+                win_start = win_wrap.Position
             end
         end)
         topbar.InputEnded:Connect(function(i)
@@ -1401,7 +1401,7 @@ function M:CreateWindow(opts)
                and i.UserInputType ~= Enum.UserInputType.Touch then return end
             local m = UserInputService:GetMouseLocation()
             local dx = m.X - drag_start.X; local dy = m.Y - drag_start.Y
-            window.Position = UDim2.new(
+            win_wrap.Position = UDim2.new(
                 win_start.X.Scale, win_start.X.Offset + dx,
                 win_start.Y.Scale, win_start.Y.Offset + dy)
         end)
