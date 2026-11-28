@@ -802,6 +802,20 @@ function W.Keybind(parent, o, host, win)
         task.defer(function() push_active(true) end)
     end
 
+    local KEY_ALIAS = {
+        RightShift = "RShift", LeftShift = "LShift",
+        RightControl = "RCtrl", LeftControl = "LCtrl",
+        RightAlt = "RAlt", LeftAlt = "LAlt",
+        RightMeta = "RMeta", LeftMeta = "LMeta",
+        LeftSuper = "LSuper", RightSuper = "RSuper",
+        Backspace = "Bksp", Return = "Enter", Escape = "Esc",
+        PageUp = "PgUp", PageDown = "PgDn",
+    }
+    local function key_text(k)
+        if not k then return "None" end
+        local n = k.Name or tostring(k)
+        return KEY_ALIAS[n] or n
+    end
     local function paint()
         if not btn then return end
         btn.BackgroundColor3 = Color3.fromRGB(34, 34, 37)
@@ -810,11 +824,16 @@ function W.Keybind(parent, o, host, win)
         btn.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold)
         btn.TextSize = 14
         btn.TextXAlignment = Enum.TextXAlignment.Center
-        btn.AutomaticSize = Enum.AutomaticSize.None
-        btn.Size = UDim2.new(0, 48, 0, 34)
-        btn.Text = listening and "…" or (key and key.Name or "None")
+        btn.AutomaticSize = Enum.AutomaticSize.X
+        btn.Size = UDim2.new(0, 0, 0, 34)
+        btn.Text = listening and "..." or key_text(key)
         if not btn:FindFirstChildOfClass("UICorner") then
             local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, 7); c.Parent = btn
+        end
+        if not btn:FindFirstChildOfClass("UIPadding") then
+            local p = Instance.new("UIPadding")
+            p.PaddingLeft = UDim.new(0, 12); p.PaddingRight = UDim.new(0, 12)
+            p.Parent = btn
         end
     end
     paint()
