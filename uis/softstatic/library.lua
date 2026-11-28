@@ -1,4 +1,4 @@
-local REPO = "https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main"
+local REPO = "https://raw.githubusercontent.com/loveadorned/storage/main/uis/softstatic"
 
 local HttpService      = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
