@@ -15,6 +15,16 @@ local function mouse_abs()
     return Vector2.new(m.X + inset.X, m.Y + inset.Y)
 end
 
+local function safe_parent(inst)
+    if typeof(gethui) == "function" then
+        local ok, h = pcall(gethui); if ok and h then inst.Parent = h; return end
+    end
+    if typeof(cloneref) == "function" then
+        local ok, c = pcall(cloneref, core_gui); if ok and c then inst.Parent = c; return end
+    end
+    inst.Parent = core_gui
+end
+
 local function _ensure_assets_dir()
     if not isfolder then return end
     if not isfolder("softstatic") then pcall(makefolder, "softstatic") end
