@@ -1531,7 +1531,6 @@ function M:CreateWindow(opts)
         local _tl = btn:FindFirstChildOfClass("TextLabel")
         if _tl then _tl.TextColor3 = TH.tab_inactive_text end
         tc.Visible = false
-        if wrap then wrap.GroupTransparency = 1 end
 
         if #Win.tabs == 1 then
 
