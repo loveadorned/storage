@@ -1000,11 +1000,10 @@ function W.Dropdown(parent, o, screen)
     ctl.AutomaticSize = Enum.AutomaticSize.None
     local CLOSED_H = 110
 
-    local cg = Instance.new("CanvasGroup")
+    local cg = Instance.new("Frame")
     cg.Name = "_OptWrap"
     cg.BackgroundTransparency = 1
     cg.BorderSizePixel = 0
-    cg.GroupTransparency = 1
     cg.Position = UDim2.new(0, 20, 0, CLOSED_H)
     cg.Size = UDim2.new(1, -39, 0, 0)
     cg.AutomaticSize = Enum.AutomaticSize.Y
@@ -1119,19 +1118,15 @@ function W.Dropdown(parent, o, screen)
         paint_button()
         local dur = 0.22
         if v then
-
             cg.Visible = true
-            cg.GroupTransparency = 1
             task.spawn(function()
                 task.wait()
                 if my_seq ~= anim_seq then return end
                 local target_h = CLOSED_H + cg.AbsoluteSize.Y
                 tween(ctl, { Size = UDim2.new(1, 0, 0, target_h) }, dur)
-                tween(cg, { GroupTransparency = 0 }, dur)
             end)
         else
             tween(ctl, { Size = UDim2.new(1, 0, 0, CLOSED_H) }, dur)
-            tween(cg, { GroupTransparency = 1 }, dur)
             task.delay(dur, function()
                 if my_seq == anim_seq and not open then cg.Visible = false end
             end)
@@ -1459,32 +1454,8 @@ function M:CreateWindow(opts)
                 tween(sl, { Position = target }, 0.22)
             end
         end
-        local dur = instant and 0 or 0.18
         for _, t in ipairs(Win.tabs) do
-            local wrap = t.wrap
-            if t == tab then
-                t.content.Visible = true
-                if instant then
-                    if wrap then wrap.GroupTransparency = 0; wrap.Position = UDim2.new() end
-                else
-                    if wrap then
-                        wrap.Position = UDim2.fromOffset(16, 0)
-                        wrap.GroupTransparency = 1
-                        tween(wrap, { GroupTransparency = 0, Position = UDim2.new() }, dur)
-                    end
-                end
-            else
-                if instant then
-                    t.content.Visible = false
-                else
-                    if wrap then
-                        tween(wrap, { GroupTransparency = 1, Position = UDim2.fromOffset(-16, 0) }, dur)
-                    end
-                    task.delay(dur, function()
-                        if Win.active ~= t then t.content.Visible = false end
-                    end)
-                end
-            end
+            t.content.Visible = (t == tab)
         end
         Win.active = tab
     end
@@ -1513,13 +1484,12 @@ function M:CreateWindow(opts)
         local tc = build(clone_node(tab_content_tmpl), content_box)
         tc.Name = def.name; tc.Visible = false
 
-        local wrap = Instance.new("CanvasGroup")
+        local wrap = Instance.new("Frame")
         wrap.Name = "_TabWrap"
         wrap.BackgroundTransparency = 1
         wrap.BorderSizePixel = 0
         wrap.Size = UDim2.new(1, 0, 0, 0)
         wrap.AutomaticSize = Enum.AutomaticSize.Y
-        wrap.GroupTransparency = 0
         wrap.Parent = tc
         local wrap_lay = Instance.new("UIListLayout", wrap)
         wrap_lay.Padding = UDim.new(0, 18)
